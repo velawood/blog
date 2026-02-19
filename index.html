@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediction Market Valuations - Trump Jr. Involvement Timeline</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0c0c14;
+      color: #e0e0f0;
+      padding: 40px 32px;
+      min-height: 100vh;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: #f97316;
+      font-family: monospace;
+      font-weight: 500;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 700;
+      color: #f0f0ff;
+      margin: 0 0 6px 0;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: #6060a0;
+      font-size: 13px;
+      margin: 0 0 40px 0;
+      font-family: monospace;
+    }
+
+    /* ── Stat cards ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .card {
+      background: #13131e;
+      border: 1px solid #1e1e2e;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .card-sub {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: #5050a0;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      font-family: monospace;
+    }
+    .card-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #a0a0c0;
+      margin-bottom: 12px;
+    }
+    .card-values {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .card-from  { font-size: 11px; color: #404070; }
+    .card-arrow { color: #2a2a50; }
+    .card-to    { font-size: 13px; font-weight: 700; color: #d0d0f0; }
+    .card-gain  { font-size: 12px; font-weight: 700; margin-left: 4px; }
+    .card-note  { font-size: 10px; color: #404070; font-family: monospace; line-height: 1.4; }
+
+    /* ── Chart container ── */
+    .chart-wrap {
+      background: #13131e;
+      border: 1px solid #1e1e2e;
+      border-radius: 12px;
+      padding: 28px 20px 20px 20px;
+    }
+    .legend {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 20px;
+      padding-left: 8px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .legend-line {
+      width: 24px; height: 2px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .legend-name { font-size: 12px; font-weight: 600; color: #c0c0d8; }
+    .legend-note { font-size: 10px; color: #404070; font-family: monospace; }
+
+    /* ── SVG chart ── */
+    svg { overflow: visible; display: block; width: 100%; }
+
+    /* ── Tooltip ── */
+    #tooltip {
+      position: fixed;
+      display: none;
+      background: #1a1a24;
+      border: 1px solid #2a2a3a;
+      border-radius: 8px;
+      padding: 14px 18px;
+      max-width: 280px;
+      pointer-events: none;
+      z-index: 100;
+    }
+    #tooltip .tt-date {
+      color: #a0a0b8; font-size: 11px; font-family: monospace;
+      letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+    #tooltip .tt-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    #tooltip .tt-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    #tooltip .tt-text { color: #e0e0f0; font-size: 13px; font-weight: 600; }
+    #tooltip .tt-event {
+      color: #8080a0; font-size: 11px; margin-top: 8px;
+      border-top: 1px solid #2a2a3a; padding-top: 8px; line-height: 1.5;
+    }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: #13131e;
+      border-left: 3px solid #2a2a40;
+      border-radius: 0 6px 6px 0;
+      font-size: 11px;
+      color: #404070;
+      font-family: monospace;
+      line-height: 1.7;
+    }
+    .disclaimer strong { color: #6060a0; }
+  </style>
+</head>
+<body>
+
+  <div class="eyebrow">Vela Wood Gaming Law — Market Intelligence</div>
+  <h1>Prediction Market Valuations Since Trump Jr.'s Involvement</h1>
+  <p class="subtitle">Jan 2025 – Feb 2026 · Kalshi (adviser) &amp; Polymarket (investor via 1789 Capital)</p>
+
+  <!-- Stat cards -->
+  <div class="stats">
+    <div class="card" style="border-top: 2px solid #f97316;">
+      <div class="card-sub">Jan '25 → Feb '26</div>
+      <div class="card-label">Kalshi Valuation</div>
+      <div class="card-values">
+        <span class="card-from">$0.5B</span>
+        <span class="card-arrow">→</span>
+        <span class="card-to">$11B</span>
+        <span class="card-gain" style="color:#f97316;">+2100%</span>
+      </div>
+      <div class="card-note">Trump Jr. = paid adviser (no equity)</div>
+    </div>
+    <div class="card" style="border-top: 2px solid #6366f1;">
+      <div class="card-sub">Aug '25 → Feb '26</div>
+      <div class="card-label">Polymarket Valuation</div>
+      <div class="card-values">
+        <span class="card-from">$1B</span>
+        <span class="card-arrow">→</span>
+        <span class="card-to">$9B</span>
+        <span class="card-gain" style="color:#6366f1;">+800%</span>
+      </div>
+      <div class="card-note">1789 Capital holds equity stake</div>
+    </div>
+    <div class="card" style="border-top: 2px solid #22c55e;">
+      <div class="card-sub">Polymarket only (equity)</div>
+      <div class="card-label">Est. Trump Jr. Paper Gain</div>
+      <div class="card-values">
+        <span class="card-from">$10–$19M invested</span>
+        <span class="card-arrow">→</span>
+        <span class="card-to">$80–$152M gain</span>
+        <span class="card-gain" style="color:#22c55e;">~9x</span>
+      </div>
+      <div class="card-note">"Double-digit millions" at $1B valuation</div>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-wrap">
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-line" style="background:#f97316;"></span>
+        <span class="legend-name">Kalshi</span>
+        <span class="legend-note">(Paid adviser)</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-line" style="background:#6366f1;"></span>
+        <span class="legend-name">Polymarket</span>
+        <span class="legend-note">(Equity investor via 1789 Capital)</span>
+      </div>
+    </div>
+    <svg id="chart" viewBox="0 0 760 340" aria-label="Prediction market valuation chart"></svg>
+  </div>
+
+  <!-- Tooltip -->
+  <div id="tooltip"></div>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    <strong>Methodology:</strong>
+    Valuations from disclosed funding rounds (Axios, TechCrunch, Crunchbase, Kalshi/Polymarket announcements).
+    Kalshi Jan '25 figure (~$500M) is an estimate; last disclosed round pre-Series C was Series B ($30M, 2022).
+    Paper gain estimate based on Axios reporting that 1789 Capital invested "double-digit millions" at ~$1B Polymarket
+    valuation (Aug 2025). Range uses $10M–$19M invested. No disclosed Kalshi equity for Trump Jr. — his role is a
+    paid advisory position only. Private company valuations are paper values, not realized gains.
+  </div>
+
+  <script>
+    // ── Data ──────────────────────────────────────────────────────────────────
+    const KALSHI_COLOR  = "#f97316";
+    const POLY_COLOR    = "#6366f1";
+
+    const data = [
+      { date: "Jan 13, 2025", label: "Jan '25", kalshi: 0.5,  poly: null, event: "Trump Jr. joins Kalshi as paid adviser" },
+      { date: "Jun 25, 2025", label: "Jun '25", kalshi: 2.0,  poly: null, event: "Kalshi Series C — $185M raised" },
+      { date: "Aug 26, 2025", label: "Aug '25", kalshi: 2.0,  poly: 1.0,  event: "1789 Capital invests in Polymarket; Trump Jr. joins advisory board" },
+      { date: "Oct 10, 2025", label: "Oct '25", kalshi: 5.0,  poly: 8.0,  event: "Kalshi Series D ($5B) · ICE invests $2B in Polymarket ($8B)" },
+      { date: "Nov 20, 2025", label: "Nov '25", kalshi: 11.0, poly: 9.0,  event: "Kalshi Series E — $1B raised at $11B" },
+      { date: "Feb 15, 2026", label: "Feb '26", kalshi: 11.0, poly: 9.0,  event: "Current valuations" },
+    ];
+
+    // ── Layout constants ──────────────────────────────────────────────────────
+    const W = 760, H = 340;
+    const PAD = { top: 16, right: 24, bottom: 36, left: 52 };
+    const INNER_W = W - PAD.left - PAD.right;
+    const INNER_H = H - PAD.top  - PAD.bottom;
+
+    const Y_MIN = 0, Y_MAX = 12;
+    const Y_TICKS = [0, 2, 4, 6, 8, 10, 12];
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+    const xScale = (i) => PAD.left + (i / (data.length - 1)) * INNER_W;
+    const yScale = (v) => PAD.top  + INNER_H - ((v - Y_MIN) / (Y_MAX - Y_MIN)) * INNER_H;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    function el(tag, attrs, parent) {
+      const e = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      if (parent) parent.appendChild(e);
+      return e;
+    }
+    function txt(tag, attrs, text, parent) {
+      const e = el(tag, attrs, parent);
+      e.textContent = text;
+      return e;
+    }
+
+    // ── Build SVG ─────────────────────────────────────────────────────────────
+    const svg = document.getElementById("chart");
+
+    // Grid lines + Y-axis labels
+    for (const yv of Y_TICKS) {
+      const y = yScale(yv);
+      el("line", { x1: PAD.left, y1: y, x2: W - PAD.right, y2: y,
+        stroke: "#1e1e2e", "stroke-width": 1 }, svg);
+      txt("text", { x: PAD.left - 8, y: y + 4, "text-anchor": "end",
+        fill: "#5050a0", "font-size": 11, "font-family": "monospace" },
+        `$${yv}B`, svg);
+    }
+
+    // X-axis labels
+    data.forEach((d, i) => {
+      txt("text", { x: xScale(i), y: H - 4, "text-anchor": "middle",
+        fill: "#5050a0", "font-size": 11, "font-family": "monospace" },
+        d.label, svg);
+    });
+
+    // Reference lines
+    const refLines = [
+      { idx: 0, color: KALSHI_COLOR, label: "Trump Jr. → Kalshi" },
+      { idx: 2, color: POLY_COLOR,   label: "1789 Capital → Polymarket" },
+    ];
+    for (const r of refLines) {
+      const x = xScale(r.idx);
+      el("line", { x1: x, y1: PAD.top, x2: x, y2: PAD.top + INNER_H,
+        stroke: r.color, "stroke-width": 1, "stroke-dasharray": "4 4",
+        "stroke-opacity": 0.4 }, svg);
+      txt("text", { x: x + 5, y: PAD.top + 14, fill: r.color,
+        "font-size": 9, "font-family": "monospace", opacity: 0.7 },
+        r.label, svg);
+    }
+
+    // Build polyline path from non-null points
+    function buildPath(key) {
+      const pts = data.map((d, i) => ({ x: xScale(i), y: yScale(d[key]), v: d[key] }))
+                      .filter(p => p.v !== null);
+      return pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x},${p.y}`).join(" ");
+    }
+
+    // Lines
+    el("path", { d: buildPath("kalshi"), fill: "none",
+      stroke: KALSHI_COLOR, "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+    el("path", { d: buildPath("poly"),   fill: "none",
+      stroke: POLY_COLOR,   "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+
+    // Dots + hit areas
+    const tooltip = document.getElementById("tooltip");
+
+    data.forEach((d, i) => {
+      const x = xScale(i);
+
+      for (const [key, color] of [["kalshi", KALSHI_COLOR], ["poly", POLY_COLOR]]) {
+        if (d[key] === null) continue;
+        const y = yScale(d[key]);
+        el("circle", { cx: x, cy: y, r: 5,
+          fill: color, stroke: "#0f0f14", "stroke-width": 2 }, svg);
+      }
+
+      // Invisible hit target for the whole column
+      const hitRect = el("rect", {
+        x: x - 28, y: PAD.top, width: 56, height: INNER_H,
+        fill: "transparent", cursor: "crosshair"
+      }, svg);
+
+      hitRect.addEventListener("mouseenter", (e) => showTooltip(e, d));
+      hitRect.addEventListener("mousemove",  (e) => moveTooltip(e));
+      hitRect.addEventListener("mouseleave", hideTooltip);
+    });
+
+    // ── Tooltip logic ─────────────────────────────────────────────────────────
+    function showTooltip(e, d) {
+      let html = `<div class="tt-date">${d.date}</div>`;
+      if (d.kalshi !== null) {
+        html += `<div class="tt-row">
+          <span class="tt-dot" style="background:${KALSHI_COLOR}"></span>
+          <span class="tt-text">Kalshi: <span style="color:${KALSHI_COLOR}">$${d.kalshi}B</span></span>
+        </div>`;
+      }
+      if (d.poly !== null) {
+        html += `<div class="tt-row">
+          <span class="tt-dot" style="background:${POLY_COLOR}"></span>
+          <span class="tt-text">Polymarket: <span style="color:${POLY_COLOR}">$${d.poly}B</span></span>
+        </div>`;
+      }
+      if (d.event) {
+        html += `<div class="tt-event">${d.event}</div>`;
+      }
+      tooltip.innerHTML = html;
+      tooltip.style.display = "block";
+      moveTooltip(e);
+    }
+
+    function moveTooltip(e) {
+      const tw = tooltip.offsetWidth;
+      const th = tooltip.offsetHeight;
+      let left = e.clientX + 14;
+      let top  = e.clientY - th / 2;
+      if (left + tw > window.innerWidth  - 8) left = e.clientX - tw - 14;
+      if (top  < 8)                           top  = 8;
+      if (top  + th > window.innerHeight - 8) top  = window.innerHeight - th - 8;
+      tooltip.style.left = left + "px";
+      tooltip.style.top  = top  + "px";
+    }
+
+    function hideTooltip() {
+      tooltip.style.display = "none";
+    }
+  </script>
+</body>
+</html>
